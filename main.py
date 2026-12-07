@@ -25,6 +25,11 @@ MOCK_USER = {
     "password": "1234"
 }
 
+@app.get("/")
+def health_check():
+    return {"status": "ok"}
+
+
 @app.post("/login")
 async def login(request: LoginRequest):
     if request.userid != MOCK_USER["userid"]:
